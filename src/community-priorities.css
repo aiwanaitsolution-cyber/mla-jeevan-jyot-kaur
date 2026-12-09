@@ -1,0 +1,39 @@
+.priorities{border-top:1px solid #e9d4c3}
+.priorities-visuals,.priorities-grid{display:grid;gap:14px;margin:22px 0}
+.priorities-visuals{grid-template-columns:repeat(3,minmax(0,1fr))}
+.priorities-visuals a{display:flex;flex-direction:column;min-width:0;border-radius:12px;overflow:hidden;border:1px solid #e9d4c3;background:#fff7ee;color:#392116}
+.priorities-visuals a:hover{border-color:#9b3d18}
+.priorities-visuals img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.priorities-visuals strong{padding:13px 14px 0}
+.priorities-visuals span{padding:3px 14px 13px;font-size:.875rem}
+.priorities-search{display:grid;gap:6px;max-width:36rem;font-weight:650}
+.priorities-search input{min-width:0;width:100%;padding:12px;color:#352116;font:inherit;border:1px solid #bd9981;border-radius:8px;background:#fff}
+.priorities-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.priorities-topic{display:flex;align-items:center;gap:10px}
+.priorities-topic svg{flex:none;color:#9b3d18}
+.priorities-grid ul{list-style:disc;padding:0 18px 12px 36px}
+.priorities-grid li{padding:6px 0;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:670px){.priorities-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.priorities-visuals{grid-template-columns:1fr}}
+
+.priorities-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,54px);padding:clamp(16px,3vw,38px);border-radius:18px;background:#fff1e4;border:1px solid #ead6c4}
+.priorities-header h2{overflow-wrap:anywhere}
+.priorities-header figure,.priorities-landscape{margin:0;min-width:0}
+.priorities-header img,.priorities-landscape img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:12px}
+.priorities-header figcaption,.priorities-landscape figcaption{margin-top:7px;font-size:.875rem;color:#694637}
+.priorities .priorities-landscape{max-width:720px;margin:26px 0 0}
+.priorities-topic{min-width:0;overflow-wrap:anywhere}
+.priorities-grid summary{min-height:48px}
+.priorities-search input{font-size:1rem}
+.priorities-visuals a:focus-visible,.priorities-search input:focus-visible{outline:3px solid #9b3d18;outline-offset:3px}
+@media(max-width:760px){.priorities-header{grid-template-columns:1fr}}
+@media(max-width:520px){.priorities .priorities-visuals{gap:12px}.priorities h2{font-size:clamp(1.9rem,9vw,2.7rem)}}
+
+.constituency-work .project h3,.constituency-work .rc-citizen-group,.constituency-work .rc-park{overflow-wrap:anywhere}
+.constituency-work .rc-citizen-group summary .meta{white-space:nowrap}
+.constituency-work .workActions a,.constituency-work .rc-park-actions a,.constituency-work .rc-citizen .actions a{min-height:44px}
+@media(max-width:360px){
+ .constituency-work .wrap{width:calc(100% - 24px)}
+ .constituency-work .rc-citizen-group summary{column-gap:8px}
+ .constituency-work .projectTop{align-items:flex-start}
+}
