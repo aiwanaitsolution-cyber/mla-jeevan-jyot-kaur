@@ -1,6 +1,6 @@
 import {localLabel} from './locale'
 import type {Lang} from './content'
-import {useState} from 'react'
+import {useEffect,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {BookOpen, Briefcase, Droplet, Heart, Leaf, Scale, Users, Utensils, Zap} from 'lucide-react'
 import './community-priorities.css'
@@ -29,10 +29,21 @@ const visuals=[
  {title:'Skills training',image:'/report/society/badlaav4.JPG.webp',path:'/activity-report/badlaav',credit:'S.H.E. Society · Badlaav'},
  {title:'Menstrual health',image:'/records/ecoshe-workshop.webp',path:'/activity-report/ecoshe',credit:'Illustrative image · EcoShe programme'},
 ]
+const priorityImages=[
+ {src:'/community-priorities/photo-01.png',alt:'Community outreach visit with Jeevan Jyot Kaur'},
+ {src:'/community-priorities/photo-02.png',alt:'Community meeting with local women and residents'},
+ {src:'/community-priorities/photo-03.png',alt:'Community development meeting with local representatives'},
+ {src:'/community-priorities/photo-04.png',alt:'Public meeting with residents and community representatives'},
+]
 
 export default function CommunityPriorities({lang}:{lang:Lang}){
  const t=(label:string)=>localLabel(lang,label)
  const [query,setQuery]=useState('')
+ const [priorityImage,setPriorityImage]=useState(0)
+ useEffect(()=>{
+  const timer=window.setInterval(()=>setPriorityImage(current=>(current+1)%priorityImages.length),5000)
+  return ()=>window.clearInterval(timer)
+ },[])
  const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean)
  const groups=communityTopics.map(([title,Icon,items])=>({title,Icon,items:items.split('|').filter(item=>words.every(word=>(title+' '+t(title)+' '+item).toLowerCase().includes(word)))})).filter(group=>group.items.length)
  const count=groups.reduce((sum,group)=>sum+group.items.length,0)
@@ -44,8 +55,8 @@ export default function CommunityPriorities({lang}:{lang:Lang}){
     <p className="rc-intro">{t('Browse the supplied entries by topic. Individual claims and figures have not all been independently verified.')}</p>
    </div>
    <figure>
-    <img src="/community/neighbourhood.webp" alt="Illustrated Punjabi courtyard with local artisans and students" width="1200" height="800" loading="lazy"/>
-    <figcaption>{t('AI-generated illustration')}</figcaption>
+    <img className="priorityHeroImage" src={priorityImages[priorityImage].src} alt={priorityImages[priorityImage].alt} width="1200" height="800" loading={priorityImage===0?'eager':'lazy'}/>
+    <figcaption>{t('Community development photography')}</figcaption>
    </figure>
   </header>
   <div className="priorities-visuals">{visuals.map(visual=><Link to={visual.path} key={visual.title}>

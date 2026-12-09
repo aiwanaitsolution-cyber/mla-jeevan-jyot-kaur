@@ -3,3 +3,5 @@ dist/
 .env
 .playwright-mcp/
 responsive-320.png
+
+.vercel
