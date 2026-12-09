@@ -72,8 +72,8 @@ export default function CommunityPriorities({lang}:{lang:Lang}){
    <ul>{items.map(item=><li key={item}>{item}</li>)}</ul>
   </details>)}</div>
   <figure className="priorities-landscape">
-   <img src="/community/green-spaces.webp" alt="Illustrated neighbourhood park with a walking path and rain garden" width="1200" height="800" loading="lazy"/>
-   <figcaption>Public spaces and the environment · AI-generated illustration</figcaption>
+   <img src="/community-priorities/park-path.png" alt="Tree-lined public park walking path" width="1200" height="800" loading="lazy"/>
+   <figcaption>Public spaces and the environment</figcaption>
   </figure>
  </section>
 }
