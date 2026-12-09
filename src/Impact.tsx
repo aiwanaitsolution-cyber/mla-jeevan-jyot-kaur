@@ -92,7 +92,7 @@ export default function Impact({lang}:{lang:Lang}){
   <section className="wrap soc-section soc-overview">
    <div className="soc-hero-photos">
     <figure><img src="/report/society/g2.jpg.webp" alt={tr(filters['mission-aabaad'])} loading="lazy"/><figcaption><Reference href={societyWebsite+'missionaabaad'}>Mission AABAAD · S.H.E. Society</Reference></figcaption></figure>
-    <figure><img src="/jeevan-jyot.webp" alt="Jeevan Jyot Kaur" loading="lazy"/><figcaption><Reference href={sources.prs[3]}>Jeevan Jyot Kaur · PRS</Reference></figcaption></figure>
+    <figure><img src="/impact/society-overview-portrait.png" alt="Jeevan Jyot Kaur" loading="lazy"/><figcaption>Jeevan Jyot Kaur</figcaption></figure>
    </div>
    <div><h2>{tr(['Social impact overview','सामाजिक प्रभाव','ਸਮਾਜਿਕ ਪ੍ਰਭਾਵ'])}</h2>
    <p className="soc-lead">{tr(society.body)}</p>
