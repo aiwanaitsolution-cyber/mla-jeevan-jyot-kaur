@@ -49,7 +49,7 @@ export function CitizenConnect({lang}:{lang:Lang}){
     ['independence-day-event','Attendees at an Independence Day event'],
    ].map(([name,caption])=><figure key={name}>
     <a href={'/community-photos/'+name+'.webp'} target="_blank" rel="noreferrer"><img src={'/community-photos/'+name+'.webp'} alt={caption} loading="lazy"/></a>
-    <figcaption>{caption} · Supplied photo</figcaption>
+    <figcaption>{caption}</figcaption>
    </figure>)}</div>
   </section>
   <div className="rc-citizen-groups">

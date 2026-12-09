@@ -78,8 +78,8 @@ export default function Impact({lang}:{lang:Lang}){
  }
  return <main className="soc-impact" id="impact">
   <header className="soc-hero soc-hero-full">
-   <img className="soc-hero-background" src="/impact/courtyard.webp" alt="" fetchPriority="high"/>
-   <span className="soc-hero-credit">{concept}</span>
+   <img className="soc-hero-background" src="/impact/she-society-hero.png" alt="Jeevan Jyot Kaur speaking during a S.H.E. Society meeting" fetchPriority="high"/>
+   <span className="soc-hero-credit">S.H.E. Society · {concept}</span>
    <div className="wrap soc-hero-inner">
     <div>
      <h1>{tr(['S.H.E. Society — Social Impact & Community Initiatives','S.H.E. सोसाइटी — सामाजिक प्रभाव और सामुदायिक पहलें','S.H.E. ਸੋਸਾਇਟੀ — ਸਮਾਜਿਕ ਪ੍ਰਭਾਵ ਅਤੇ ਭਾਈਚਾਰਕ ਪਹਿਲਾਂ'])}</h1>

@@ -200,7 +200,7 @@ html:not([lang=en]) .archiveIntro h1{font-size:clamp(2.6rem,5vw,5.3rem);letter-s
 .photoTile,.archiveCover,.journeyPin{background:#6a301a}
 .journeyPin::after{background:linear-gradient(transparent,#39190def 80%)}
 .journeyPinContent p{color:#ffd6be}.journeyPinContent progress{accent-color:#ff9c6b}
-.fullHero{position:relative;isolation:isolate;border:0;min-height:max(620px,100svh);color:white;background:#351b12;display:flex;align-items:flex-end;padding-bottom:104px;overflow:hidden}
+.fullHero{position:relative;isolation:isolate;border:0;margin-top:76px;min-height:max(620px,calc(100svh - 76px));color:white;background:#351b12;display:flex;align-items:flex-end;padding-bottom:104px;overflow:hidden}
 .fullHero .heroPhoto{position:absolute;inset:0;z-index:-1;width:100%;height:100%;margin:0}
 .fullHero .heroPhoto .heroCarousel img{width:100%;height:100%;object-fit:cover;object-position:58% 34%}
 .fullHero .heroPhoto .heroCarousel img[src*="portrait-2022"]{object-fit:cover;object-position:50% 34%}
@@ -222,7 +222,7 @@ html:not([lang=en]) .archiveIntro h1{font-size:clamp(2.6rem,5vw,5.3rem);letter-s
 .recordPhoto{margin-top:24px}.recordPhoto img{width:100%;border-radius:8px}
 .impactVisual .source,.workVisual .source{color:#fff}
 @media(max-width:850px){.featuredGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.featuredGrid{grid-template-columns:1fr}.fullHero{padding-bottom:79px;min-height:max(670px,100svh)}.fullHero .heroCarousel::after{background:linear-gradient(0deg,#241009f5 11%,#241009cb 36%,transparent 76%)}.fullHero .heroPhoto .heroCarousel img{object-position:49% 24%}.fullHero .heroPhoto .heroCarousel img[src*="portrait-2022"]{object-position:50% 25%}.fullHero .heroCopy .role{font-size:1.02rem}}
+@media(max-width:620px){.featuredGrid{grid-template-columns:1fr}.fullHero{margin-top:66px;padding-bottom:79px;min-height:max(670px,calc(100svh - 66px))}.fullHero .heroCarousel::after{background:linear-gradient(0deg,#241009f5 11%,#241009cb 36%,transparent 76%)}.fullHero .heroPhoto .heroCarousel img{object-position:49% 24%}.fullHero .heroPhoto .heroCarousel img[src*="portrait-2022"]{object-position:50% 25%}.fullHero .heroCopy .role{font-size:1.02rem}}
 .featuredSocial{display:flex;flex-wrap:wrap;gap:18px;padding-top:20px}
 .chatDock,.chatReferences a,.chatSuggestions button,.chatComposer textarea{border-color:var(--line)}
 .chatReferences a:hover,.chatSuggestions button:hover,.chatHeader button:hover{background:#fce4d4;color:#6c260f}
