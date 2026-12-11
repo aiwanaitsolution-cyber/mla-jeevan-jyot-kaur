@@ -30,7 +30,6 @@ const photos:Photo[]=[
  ...[1,3,4,5,7].map(n=>({src:'/report/society/c'+n+'.jpg.webp',href:societyWebsite+'societycamps',category:'community' as const,caption:filters.community,credit:societyCredit})),
  ...[{page:'07',category:'community',section:'school'},{page:'22',category:'community',section:'youth-women'},{page:'14',category:'health',section:'health'}].map(({page,category,section})=>({src:'/report/photo-'+page+'.webp',href:'/activity-report/'+section,category:category as Category,caption:filters[category as Category],credit:reportCredit+' · '+Number(page)})),
 ]
-const concepts=['ecoshe-concept','aabaad-concept','badlaav-concept']
 const coverNames=['jail1.jpg','g2.jpg','badlaav4.JPG']
 const stats=[
  {value:'≈1,500',label:['Reusable pad kits distributed','पुनः उपयोग योग्य पैड किट बाँटी गईं','ਮੁੜ ਵਰਤੋਂ ਯੋਗ ਪੈਡ ਕਿੱਟਾਂ ਵੰਡੀਆਂ ਗਈਆਂ'],period:['EcoShe prison outreach, undated programme account','EcoShe जेल अभियान, अदिनांकित विवरण','EcoShe ਜੇਲ੍ਹ ਮੁਹਿੰਮ, ਬਿਨਾਂ ਮਿਤੀ ਦਾ ਵੇਰਵਾ'],url:'ecoshe'},
@@ -106,7 +105,6 @@ export default function Impact({lang}:{lang:Lang}){
     const programme=societyProgrammes[id]!
     const related=photos.filter(photo=>photo.category===id)
     const cover=related.find(photo=>photo.src.endsWith('/'+coverNames[index]+'.webp'))!
-    const supporting=related.filter(photo=>photo!==cover).slice(0,3)
     return <article key={id} className="wrap soc-section soc-programme">
      <motion.div className="soc-split" initial={reduced?false:{opacity:.65,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}}>
       {gallery([cover],'soc-feature')}
@@ -118,10 +116,6 @@ export default function Impact({lang}:{lang:Lang}){
        <div className="actions"><Reference className="button primary" href={'/activity-report/'+id}>{read}</Reference><Reference href={societyWebsite+programme.page}>S.H.E. Society</Reference>{id==='ecoshe'&&<Reference href="/records/ecoshe">The Tribune</Reference>}</div>
       </div>
      </motion.div>
-     <div className="soc-support">
-      {gallery(supporting,'soc-thumbs')}
-      <figure className="soc-concept"><img src={'/impact/'+concepts[index]+'.webp'} alt={tr(entry.title)+' · '+concept} loading="lazy"/><figcaption>{concept}</figcaption></figure>
-     </div>
     </article>
    })}
   </section>

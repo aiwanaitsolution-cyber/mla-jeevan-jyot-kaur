@@ -3,6 +3,7 @@ import type {Lang} from './content'
 import {useEffect,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {BookOpen, Briefcase, Droplet, Heart, Leaf, Scale, Users, Utensils, Zap} from 'lucide-react'
+import {SportsParkPhoto} from './SportsParkPhoto'
 import './community-priorities.css'
 
 export const communityTopics=[
@@ -27,7 +28,7 @@ export const communityTopics=[
 const visuals=[
  {title:'Community outreach',image:'/report/society/g2.jpg.webp',path:'/activity-report/mission-aabaad',credit:'S.H.E. Society · Mission Aabaad'},
  {title:'Skills training',image:'/report/society/badlaav4.JPG.webp',path:'/activity-report/badlaav',credit:'S.H.E. Society · Badlaav'},
- {title:'Menstrual health',image:'/records/ecoshe-workshop.webp',path:'/activity-report/ecoshe',credit:'Illustrative image · EcoShe programme'},
+ {title:'Menstrual health',image:'/community-photos/menstrual-health-real.png',path:'/activity-report/ecoshe',credit:'Community activity photo · EcoShe programme'},
 ]
 const priorityImages=[
  {src:'/community-priorities/photo-01.png',alt:'Community outreach visit with Jeevan Jyot Kaur'},
@@ -72,7 +73,7 @@ export default function CommunityPriorities({lang}:{lang:Lang}){
    <ul>{items.map(item=><li key={item}>{item}</li>)}</ul>
   </details>)}</div>
   <figure className="priorities-landscape">
-   <img src="/community-priorities/park-path.png" alt="Tree-lined public park walking path" width="1200" height="800" loading="lazy"/>
+   <SportsParkPhoto/>
    <figcaption>Public spaces and the environment</figcaption>
   </figure>
  </section>

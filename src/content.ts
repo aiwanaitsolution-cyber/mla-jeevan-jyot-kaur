@@ -3,7 +3,7 @@ export type Copy = readonly [string, string, string]
 export const ui = {
  detail:['Independent public profile','स्वतंत्र सार्वजनिक परिचय','ਸੁਤੰਤਰ ਜਨਤਕ ਜਾਣਕਾਰੀ'], name:['Jeevan Jyot Kaur','जीवन ज्योत कौर','ਜੀਵਨ ਜੋਤ ਕੌਰ'],
  role:['MLA · Amritsar East, Punjab','विधायक · अमृतसर पूर्व, पंजाब','ਵਿਧਾਇਕ · ਅੰਮ੍ਰਿਤਸਰ ਪੂਰਬੀ, ਪੰਜਾਬ'],
- journey:['Life & journey','जीवन और सफ़र','ਜੀਵਨ ਤੇ ਸਫ਼ਰ'], impact:['SHE Society','SHE सोसाइटी','SHE ਸੋਸਾਇਟੀ'],
+ journey:['Life & journey','जीवन और सफ़र','ਜੀਵਨ ਤੇ ਸਫ਼ਰ'], mla:['MLA Jeevanjyot Kaur','एमएलए जीवनज्योत कौर','ਐੱਮਐੱਲਏ ਜੀਵਨਜੋਤ ਕੌਰ'], impact:['SHE Society','SHE सोसाइटी','SHE ਸੋਸਾਇਟੀ'],
  work:['Constituency work','क्षेत्र में काम','ਹਲਕੇ ਵਿੱਚ ਕੰਮ'], media:['Media & gallery','मीडिया और गैलरी','ਮੀਡੀਆ ਤੇ ਗੈਲਰੀ'],
  services:['Citizen services','नागरिक सेवाएँ','ਨਾਗਰਿਕ ਸੇਵਾਵਾਂ'], sources:['Sources','स्रोत','ਸਰੋਤ'],
  intro:['From menstrual health advocacy to the Punjab Vidhan Sabha, explore the public record of the woman elected to represent Amritsar East in 2022.','मासिक धर्म स्वास्थ्य पर जागरूकता से पंजाब विधानसभा तक, अमृतसर पूर्व से 2022 में चुनी गईं जीवन ज्योत कौर के सार्वजनिक कार्यों को जानें।','ਮਾਹਵਾਰੀ ਸਿਹਤ ਬਾਰੇ ਜਾਗਰੂਕਤਾ ਤੋਂ ਪੰਜਾਬ ਵਿਧਾਨ ਸਭਾ ਤੱਕ, 2022 ਵਿੱਚ ਅੰਮ੍ਰਿਤਸਰ ਪੂਰਬੀ ਤੋਂ ਚੁਣੀ ਗਈ ਜੀਵਨ ਜੋਤ ਕੌਰ ਦੇ ਜਨਤਕ ਕੰਮਾਂ ਬਾਰੇ ਜਾਣੋ।'],

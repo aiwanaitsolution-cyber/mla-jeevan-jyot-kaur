@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {useEffect,useRef,useState,lazy,Suspense} from 'react'
 import ChatPanel from './ChatPanel'
 import Journey from './Journey'
+import MLA from './MLA'
 import CommunityPriorities from './CommunityPriorities'
 import ReportCard, {CitizenConnect,SportsPark} from './ReportCard'
 import {HashRouter, Routes, Route, Link, Navigate, useLocation, useParams} from 'react-router-dom'
@@ -20,14 +21,14 @@ const Impact = lazy(() => import('./Impact'))
 const Demo = lazy(() => import('./demo'))
 export const translations = (lang:Lang) => (copy:Copy) => copy[lang==='en'?0:lang==='hi'?1:2]
 const connect='https://connect.punjab.gov.in/'
-const sectionLinks = [['journey','journey'],['impact','impact'],['work','work'],['media','media'],['services','services']] as const
+const sectionLinks = [['journey','journey'],['mla','mla'],['impact','impact'],['work','work'],['media','media'],['services','services']] as const
 type Page = typeof sectionLinks[number][0]
 const pageReference: Record<Page,string> = {
- journey:'life-and-journey',impact:'she-society',work:'constituency-work',media:'media-and-gallery',services:'citizen-services',
+ journey:'life-and-journey',mla:'life-and-journey',impact:'she-society',work:'constituency-work',media:'media-and-gallery',services:'citizen-services',
 }
 const heroImages = {
- home:['/portraits/podium.webp','/portraits/desk.webp','/portraits/cream.webp','/portraits/namaste.webp','/portraits/speaking.webp','/portraits/trophies.webp'], journey:['arch','assembly','archive'], impact:['textile','street','archive'],
- work:['street','arch','assembly'], media:['gallery','archive','arch'], services:['archive','assembly','street'],
+ home:['/portraits/namaste.webp','/hero/without-fear.png','/portraits/trophies.webp'], journey:['arch','assembly','archive'], impact:['textile','street','archive'],
+ mla:['archive','assembly','textile'], work:['street','arch','assembly'], media:['gallery','archive','arch'], services:['archive','assembly','street'],
  sources:['archive','gallery','assembly'], demo:['archive','street','assembly'],
 } as const
 const recordTopics = {
@@ -183,7 +184,7 @@ function Home({lang,openChat,page}:{lang:Lang;openChat:()=>void;page?:Page}){
  if(!page&&legacySection&&([...sectionLinks.map(([id])=>id),'sources'] as string[]).includes(legacySection))return <Navigate replace to={'/'+legacySection}/>
  const track=[['2022',ui.elected,Landmark],['18',ui.constituency,MapPin],['16th',ui.chamber,BookOpen]] as const
  return <main className={page==='work'?'constituency-work':undefined}>
-  {page&&<PageHero title={tr(ui[page])} images={heroImages[page]} lang={lang} reference={'/community-photos/'+pageReference[page]+'.webp'}/>}
+  {page&&<PageHero title={tr(ui[page])} images={heroImages[page]} lang={lang} reference={page==='mla'?'/hero/without-fear.png':'/community-photos/'+pageReference[page]+'.webp'}/>}
   {!page&&<>
   <section className="hero fullHero">
     <figure className="heroPhoto"><Carousel images={heroImages.home} lang={lang} portraits/></figure>
@@ -199,9 +200,10 @@ function Home({lang,openChat,page}:{lang:Lang;openChat:()=>void;page?:Page}){
   </section>
   <aside className="facts"><div className="wrap factsGrid">{track.map(([value,label,Icon])=><div key={value}><Icon size={23}/><span><strong>{value==='16th'?tr(['16th','16वीं','16ਵੀਂ']):value}</strong><small>{tr(label)}</small></span></div>)}</div></aside>
   <FeaturedStories lang={lang}/>
-  <section className="wrap section"><h2>{tr(['Explore the profile','परिचय देखें','ਪ੍ਰੋਫ਼ਾਈਲ ਵੇਖੋ'])}</h2><div className="profilePages">{sectionLinks.map(([id,label])=><Link key={id} to={'/'+id}><img src={'/profile-cards/'+id+'.webp'} alt="" loading="lazy" width="1000" height="1000"/><span>{tr(ui[label])} <ArrowUpRight size={18}/></span></Link>)}</div></section>
+  <section className="wrap section"><h2>{tr(['Explore the profile','परिचय देखें','ਪ੍ਰੋਫ਼ਾਈਲ ਵੇਖੋ'])}</h2><div className="profilePages">{sectionLinks.map(([id,label])=><Link key={id} to={'/'+id}><img src={id==='mla'?'/hero/without-fear.png':'/profile-cards/'+id+'.webp'} alt="" loading="lazy" width="1000" height="1000"/><span>{tr(ui[label])} <ArrowUpRight size={18}/></span></Link>)}</div></section>
   </>}
   {page==='journey'&&<Journey lang={lang}/>}
+  {page==='mla'&&<MLA lang={lang}/>}
   {page==='work'&&<section id="work" className="wrap section workOverview">
    <p className="kicker">{tr(ui.work)}</p><h2>{tr(ui.local)}</h2><p>{tr(ui.records)}</p>
    <nav className="workTiles" aria-label="Constituency work sections">

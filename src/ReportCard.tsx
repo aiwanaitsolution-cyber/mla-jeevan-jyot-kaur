@@ -4,6 +4,7 @@ import {useState} from 'react'
 import {Link,useLocation} from 'react-router-dom'
 import {reportSections} from './report-card-data'
 import {sources} from './content'
+import {SportsParkPhoto} from './SportsParkPhoto'
 import './report-card.css'
 
 const parkSource='https://www.5dariyanews.com/hindi/news/336876-Jeevanjot-Kaur-inaugurates-construction-work-for-modern-sports-infrastructure-at-the-7-acre-park-in'
@@ -15,7 +16,7 @@ export function SportsPark({lang,onReport=false}:{lang:Lang;onReport?:boolean}){
  const t=(label:string)=>localLabel(lang,label)
  return <section className="wrap rc-section rc-park" id="sports-park" aria-labelledby="sports-title">
    <div className="rc-park-inner">
-   {!onReport&&<figure className="workParkVisual"><img src="/community/green-spaces.webp" alt="Illustrated park with walking paths and gardens" width="1200" height="800" loading="lazy"/><figcaption>{t('Concept illustration')}</figcaption></figure>}
+   {!onReport&&<figure className="workParkVisual"><SportsParkPhoto/><figcaption>{t('Community development photography')}</figcaption></figure>}
    <p className="kicker">{t('Ward 35 · New Amritsar')}</p>
    <h2 id="sports-title">{t('New Amritsar Sports Park')}</h2>
    <p className="rc-intro">Amritsar East MLA Jeevan Jyot Kaur launched construction of sports infrastructure at the seven-acre park in Ward 35, according to 5 Dariya News.</p>
@@ -46,9 +47,9 @@ export function CitizenConnect({lang}:{lang:Lang}){
     ['cleanup-sweeping','Roadside sweeping during a cleanup drive'],
     ['cleanup-collection','Participants collecting sweepings'],
     ['community-bus-outreach','Jeevan Jyot Kaur speaking with passengers on a bus'],
-    ['independence-day-event','Attendees at an Independence Day event'],
+    ['independence-day-event-replacement.png','Attendees at an Independence Day event'],
    ].map(([name,caption])=><figure key={name}>
-    <a href={'/community-photos/'+name+'.webp'} target="_blank" rel="noreferrer"><img src={'/community-photos/'+name+'.webp'} alt={caption} loading="lazy"/></a>
+    <a href={'/community-photos/'+(name.endsWith('.png')?name:name+'.webp')} target="_blank" rel="noreferrer"><img src={'/community-photos/'+(name.endsWith('.png')?name:name+'.webp')} alt={caption} loading="lazy"/></a>
     <figcaption>{caption}</figcaption>
    </figure>)}</div>
   </section>
